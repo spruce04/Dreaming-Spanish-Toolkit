@@ -29,33 +29,33 @@ function progressCardCreate() {
   const activityCardArray = document.getElementsByClassName("ds-your-activity-card__block");
   const activityCard = activityCardArray[0]; //this is the one we want to modify
   let progressCard = activityCard.appendChild(document.createElement("div"));
-  progressCard.className = "ds-mini-card ds-mini-card--secondary card";
+  progressCard.className = "_stat_wop9u_1";
+  progressCard.id = "toolkitCard" //Fix: Assign correct id so that it doesn't create multiple times
 
-  let progressCardBody = progressCard.appendChild(document.createElement("div"));
-  progressCardBody.className = "ds-mini-card__body card-body";
 
-  let progressCardHeader = progressCardBody.appendChild(document.createElement("div"));
-  progressCardHeader.className = "ds-mini-card__header";
+  let progressCardHeader = progressCard.appendChild(document.createElement("div"));
+  progressCardHeader.className = "_header_wop9u_13";
 
   let progressCardTitle = progressCardHeader.appendChild(document.createElement("div"));
-  progressCardTitle.className = "ds-mini-card__header-title";
+  progressCardTitle.className = "_title_wop9u_18";
 
   let progressCardIcon = progressCardTitle.appendChild(document.createElement("img"));
-  progressCardIcon.className = "ds-mini-card__header-icon";
+  progressCardIcon.className = "_icon_wop9u_27";
   progressCardIcon.src = 'https://raw.githubusercontent.com/spruce04/Dreaming-Spanish-Toolkit/main/chrome-extension/images/statsIcon.png';
 
   let progressHeaderText = progressCardTitle.appendChild(document.createElement("span"));
+  progressHeaderText.className = "activity-stat-label-239"
   progressHeaderText.textContent = "Monthly Stats";
 
   let progressCardUpdate = progressCardHeader.appendChild(document.createElement("button"));
-  progressCardUpdate.classList.add("ds-mini-card__header-value", "refreshStats");
+  progressCardUpdate.classList.add("_value_wop9u_33", "refreshStats");
   progressCardUpdate.textContent = "Reload";
 
-  let progressCardContentBox = progressCardBody.appendChild(document.createElement("div"));
-  progressCardContentBox.className = "ds-mini-card__content";
+  let progressCardContentBox = progressCard.appendChild(document.createElement("div"));
+  progressCardContentBox.className = "_content_wop9u_41";
 
   let progressCardText = progressCardContentBox.appendChild(document.createElement("p"));
-  progressCardText.className = "ds-mini-card__content-description";
+  progressCardText.className = "_description_wop9u_51";
 
   let progressCardTextTotal = progressCardText.appendChild(document.createElement("p"));
   progressCardTextTotal.className = "statText";
