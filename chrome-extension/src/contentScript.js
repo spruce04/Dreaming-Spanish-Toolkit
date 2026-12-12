@@ -28,19 +28,35 @@ function progressCardCreate() {
 
   const activityCardArray = document.getElementsByClassName("ds-your-activity-card__block");
   const activityCard = activityCardArray[0]; //this is the one we want to modify
+  if (!activityCard) { //the page hasn't loaded the activity card yet
+    return;
+  }
+
+  //Find the current class names from the site's own stat cards
+  const statClass = classMatch(activityCard, "stat");
+  let within = "";
+  if (statClass !== "") { // If we find the stat card, only search within it for matching classes
+    within = `.${statClass}`;
+  }
+  const headerClass = classMatch(activityCard, "header", within);
+  const titleClass = classMatch(activityCard, "title", within);
+  const iconClass = classMatch(activityCard, "icon", within);
+  const valueClass = classMatch(activityCard, "value", within);
+  const contentClass = classMatch(activityCard, "content", within);
+  const descriptionClass = classMatch(activityCard, "description", within);
+
   let progressCard = activityCard.appendChild(document.createElement("div"));
-  progressCard.className = "_stat_wop9u_1";
+  progressCard.className = statClass;
   progressCard.id = "toolkitCard" //Fix: Assign correct id so that it doesn't create multiple times
 
-
   let progressCardHeader = progressCard.appendChild(document.createElement("div"));
-  progressCardHeader.className = "_header_wop9u_13";
+  progressCardHeader.className = headerClass;
 
   let progressCardTitle = progressCardHeader.appendChild(document.createElement("div"));
-  progressCardTitle.className = "_title_wop9u_18";
+  progressCardTitle.className = titleClass;
 
   let progressCardIcon = progressCardTitle.appendChild(document.createElement("img"));
-  progressCardIcon.className = "_icon_wop9u_27";
+  progressCardIcon.className = iconClass;
   progressCardIcon.src = 'https://raw.githubusercontent.com/spruce04/Dreaming-Spanish-Toolkit/main/chrome-extension/images/statsIcon.png';
 
   let progressHeaderText = progressCardTitle.appendChild(document.createElement("span"));
@@ -48,14 +64,17 @@ function progressCardCreate() {
   progressHeaderText.textContent = "Monthly Stats";
 
   let progressCardUpdate = progressCardHeader.appendChild(document.createElement("button"));
-  progressCardUpdate.classList.add("_value_wop9u_33", "refreshStats");
+  progressCardUpdate.classList.add("refreshStats");
+  if (valueClass !== "") { // classList.add("") throws an error, so only add it if we found it
+    progressCardUpdate.classList.add(valueClass);
+  }
   progressCardUpdate.textContent = "Reload";
 
   let progressCardContentBox = progressCard.appendChild(document.createElement("div"));
-  progressCardContentBox.className = "_content_wop9u_41";
+  progressCardContentBox.className = contentClass;
 
   let progressCardText = progressCardContentBox.appendChild(document.createElement("p"));
-  progressCardText.className = "_description_wop9u_51";
+  progressCardText.className = descriptionClass;
 
   let progressCardTextTotal = progressCardText.appendChild(document.createElement("p"));
   progressCardTextTotal.className = "statText";
