@@ -1,8 +1,3 @@
-// Global DOM elements
-// We cache them once, and avoid them being queried multiple times
-const daysLogged = document.getElementsByClassName("ds-form-calendar__column-time");
-const allDays = document.getElementsByClassName("ds-form-calendar__column--day-number");
-
 //Update the styling of the stats card to match the styling of the website
 //The style updates when the website first loads, and whenever the "reload" button is clicked
 function updateStyle() {
@@ -112,6 +107,19 @@ function send(message) {
 
 //code to get monthly stats
 function monthlyOverview() {
+  // Find the calendar, which contains neccessary info. Return an error if we couldn't find it.
+  const errorMsg = {total: "Error loading the stats, the site may have changed.", average: "Please check for an extension update, or wait for one soon."};
+  const calendar = document.querySelector('[data-testid="your-activity-calendar"]');
+  if(!calendar) {
+    return errorMsg;
+  }
+
+  const daysLogged = calendar.querySelectorAll('[class*="_time_"]'); //the labels on days with time logged
+  const allDays = calendar.querySelectorAll('[role="gridcell"]'); //every day in the month
+  const monthLabel = calendar.getAttribute("aria-label");
+  if(allDays.length == 0 || !monthLabel) {
+    return errorMsg;
+  }
   //loop through all the days and sum the total amount of time
   let watched = 0;
   for (let i = 0; i < daysLogged.length; i++) {
@@ -128,8 +136,7 @@ function monthlyOverview() {
   let avgMins;
 
   //Check if we are looking in the current month and year
-  let dreamingCalendar = document.getElementsByClassName("ds-form-calendar__nav");
-  let timeArray = dreamingCalendar[0].textContent.replaceAll(' ', '').split("-");
+  let timeArray = monthLabel.split(" ");
   const timeObject = new Date();
   const year = timeObject.getFullYear();
   const month = timeObject.toLocaleString('default', {month: 'long'});
@@ -144,6 +151,5 @@ function monthlyOverview() {
     avgHours = parseInt(average / 60);
     avgMins = (average - 60 * avgHours).toFixed(1);
   }
-
-  return {total: `Total watched this month: ${hourCount} hour(s) and ${minuteCount} minute(s).`, average: `Average time each day: ${avgHours} hour(s) and ${avgMins} minute(s).`} 
+ return {total: `Total watched this month: ${hourCount} hour(s) and ${minuteCount} minute(s).`, average: `Average time each day: ${avgHours} hour(s) and ${avgMins} minute(s).`} 
 }
